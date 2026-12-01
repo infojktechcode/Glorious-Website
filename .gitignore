@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+.env.test
+*.tsbuildinfo
+playwright-report/
+test-results/
+supabase/.temp/
+.DS_Store
+npm-debug.log*
