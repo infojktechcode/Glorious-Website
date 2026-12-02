@@ -332,12 +332,13 @@ button:focus-visible svg.lucide-arrow-up-right {
   background-color: var(--color-brand-deep);
   color: white;
   pointer-events: none;
-  transition: opacity 300ms ease-out, visibility 300ms ease-out;
+  /* Self-dismissing: no JavaScript/hydration is required to uncover the hero. */
+  animation: boot-out 220ms ease-out 80ms forwards;
 }
 
-.boot-overlay[data-hidden="true"] {
-  opacity: 0;
-  visibility: hidden;
+@keyframes boot-out {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
 }
 
 .boot-track {

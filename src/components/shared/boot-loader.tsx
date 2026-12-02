@@ -1,24 +1,12 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Image from "next/image";
 
-/** Brief branded overlay that disappears as soon as the page is ready. */
+/**
+ * Brief branded overlay. It is CSS-only so the page never waits for hydration
+ * to reveal the hero; it fades out on its own shortly after first paint.
+ */
 export function BootLoader() {
-  const [hidden, setHidden] = useState(false);
-
-  useEffect(() => {
-    if (document.readyState === "complete") {
-      requestAnimationFrame(() => setHidden(true));
-      return;
-    }
-    const done = () => setHidden(true);
-    window.addEventListener("load", done, { once: true });
-    return () => window.removeEventListener("load", done);
-  }, []);
-
   return (
-    <div className="boot-overlay" data-hidden={hidden} aria-hidden="true">
+    <div className="boot-overlay" aria-hidden="true">
       <Image
         src="/images/branding/school-logo.jpg"
         alt=""

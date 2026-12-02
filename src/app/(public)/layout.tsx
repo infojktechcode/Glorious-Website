@@ -9,7 +9,7 @@ export default async function PublicLayout({ children }: { children: ReactNode }
   return (
     <>
       <SiteHeader settings={settings} />
-      <main id="main-content" className="page-fade">{children}</main>
+      <main id="main-content">{children}</main>
       <SiteFooter settings={settings} />
       <WhatsAppButton />
     </>
