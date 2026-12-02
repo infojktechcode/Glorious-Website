@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { z } from "zod";
 import { requireAdmin, requireSuperAdmin } from "@/lib/auth/guards";
 import { canManageUsers } from "@/lib/auth/roles";
@@ -238,6 +238,7 @@ export async function saveSetting(input: { key: string; value: unknown }): Promi
     .eq("key", parsed.data.key);
 
   if (error) return failure("The setting could not be saved.");
+  updateTag("site-settings");
   await revalidatePublic();
   return { ok: true, message: "Setting saved." };
 }

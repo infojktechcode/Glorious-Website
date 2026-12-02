@@ -48,7 +48,6 @@ export function SiteHeader({ settings }: { settings: PublicSettings }) {
             alt=""
             width={46}
             height={46}
-            priority
             className="h-[2.875rem] w-[2.875rem] rounded-full object-contain"
           />
           <span className="hidden leading-tight sm:block">

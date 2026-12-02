@@ -44,5 +44,11 @@
   },
   "engines": {
     "node": ">=22.0.0"
-  }
+  },
+  "browserslist": [
+    ">0.2%",
+    "not dead",
+    "not op_mini all",
+    "supports es6-module"
+  ]
 }

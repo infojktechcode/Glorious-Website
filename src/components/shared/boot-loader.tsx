@@ -24,7 +24,6 @@ export function BootLoader() {
         alt=""
         width={72}
         height={72}
-        priority
         className="h-18 w-18 rounded-full bg-white object-contain shadow-lg"
       />
       <p className="font-display text-lg tracking-wide">Glorious Group of Schools</p>

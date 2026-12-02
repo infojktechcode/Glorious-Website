@@ -1,10 +1,14 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
-import { Reveal } from "@/components/shared/reveal";
 import type { PublicSettings } from "@/features/content/settings-queries";
+
+function enterDelay(ms: number) {
+  return { "--hero-delay": `${ms}ms` } as CSSProperties;
+}
 
 export function Hero({ settings }: { settings: PublicSettings }) {
   return (
@@ -24,19 +28,17 @@ export function Hero({ settings }: { settings: PublicSettings }) {
       </div>
       <div className="container-site relative grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
         <div>
-          <Reveal delay={60}>
-            <div className="mb-5 flex flex-wrap items-center gap-3">
-              <span className="hero-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-brand-soft">
-                <MapPin className="h-3.5 w-3.5 text-brand-gold" aria-hidden="true" />
-                {settings.location}
-              </span>
-              <span className="rounded-full bg-brand-green px-3 py-1 text-xs font-semibold shadow-md">
-                {settings.admissions ?? "Admissions Ongoing"}
-              </span>
-            </div>
-          </Reveal>
+          <div className="hero-enter mb-5 flex flex-wrap items-center gap-3" style={enterDelay(40)}>
+            <span className="hero-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-brand-soft">
+              <MapPin className="h-3.5 w-3.5 text-brand-gold" aria-hidden="true" />
+              {settings.location}
+            </span>
+            <span className="rounded-full bg-brand-green px-3 py-1 text-xs font-semibold shadow-md">
+              {settings.admissions ?? "Admissions Ongoing"}
+            </span>
+          </div>
 
-          <Reveal delay={120}>
+          <div className="hero-enter" style={enterDelay(80)}>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">
               {settings.slogan ?? "Excellence in Learning. Success for Life."}
             </p>
@@ -47,41 +49,37 @@ export function Hero({ settings }: { settings: PublicSettings }) {
               {settings.welcomeLead ?? "Give Your Child a Brighter Tomorrow."} {settings.welcomeSub ?? "Your Child's Future Starts Here!"} From Playgroup through Grade
               9, we nurture bright minds and build confident futures.
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal delay={180}>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild variant="gold" size="lg">
-                <Link href="/about">
-                  Explore Our School
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                className="hero-glass border-white/30 text-white hover:bg-white/20"
-              >
-                <Link href="/admissions">{settings.admissionsCta ?? "Enquire Today"}</Link>
-              </Button>
-            </div>
-          </Reveal>
+          <div className="hero-enter mt-8 flex flex-wrap gap-3" style={enterDelay(120)}>
+            <Button asChild variant="gold" size="lg">
+              <Link href="/about">
+                Explore Our School
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              className="hero-glass border-white/30 text-white hover:bg-white/20"
+            >
+              <Link href="/admissions">{settings.admissionsCta ?? "Enquire Today"}</Link>
+            </Button>
+          </div>
 
-          <Reveal delay={240}>
-            <div className="hero-glass mt-10 inline-flex items-center gap-4 rounded-full px-4 py-3">
-              <Image
-                src="/images/branding/school-logo.jpg"
-                alt=""
-                width={44}
-                height={44}
-                className="h-11 w-11 rounded-full bg-white object-contain"
-              />
-              <p className="font-display text-sm text-brand-soft">{settings.motto}</p>
-            </div>
-          </Reveal>
+          <div className="hero-enter hero-glass mt-10 inline-flex items-center gap-4 rounded-full px-4 py-3" style={enterDelay(160)}>
+            <Image
+              src="/images/branding/school-logo.jpg"
+              alt=""
+              width={44}
+              height={44}
+              className="h-11 w-11 rounded-full bg-white object-contain"
+            />
+            <p className="font-display text-sm text-brand-soft">{settings.motto}</p>
+          </div>
         </div>
 
-        <Reveal delay={200}>
+        <div className="hero-enter relative" style={enterDelay(140)}>
           <div className="image-zoom relative">
             <div className="absolute -inset-3 rounded-2xl border border-white/10" aria-hidden="true" />
             <ImagePlaceholder
@@ -92,7 +90,7 @@ export function Hero({ settings }: { settings: PublicSettings }) {
               className="shadow-2xl"
             />
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -239,6 +239,16 @@ button:focus-visible svg.lucide-arrow-up-right {
   100% { transform: translateX(100%); }
 }
 
+/* Hero entrance never hides content: opacity stays 1 from first paint. */
+@keyframes hero-enter-in {
+  from { opacity: 1; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-enter {
+  animation: hero-enter-in 520ms ease-out var(--hero-delay, 0ms) both;
+}
+
 .page-fade {
   animation: fade-in 250ms ease-out both;
 }
