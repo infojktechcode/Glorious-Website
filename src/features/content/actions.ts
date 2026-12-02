@@ -21,11 +21,11 @@ import {
   type NewsInput,
 } from "@/lib/validations/content";
 import { safeImageFilename } from "@/lib/validations/common";
+import { inviteAdminSchema } from "@/lib/validations/admin-invite";
 
 export type ActionResult = { ok: true; message: string } | { ok: false; message: string };
 
 const uuid = z.uuid();
-const email = z.email();
 
 function failure(message: string): ActionResult {
   return { ok: false, message };
@@ -261,7 +261,7 @@ export async function updateEnquiryStatus(id: string, status: string): Promise<A
   return { ok: true, message: "Status updated." };
 }
 
-export async function inviteAdminUser(input: {
+async function sendInvite(input: {
   email: string;
   displayName: string;
   role: "super_admin" | "content_admin";
@@ -270,37 +270,107 @@ export async function inviteAdminUser(input: {
   const session = await requireSuperAdmin();
   if (!canManageUsers(session.role)) return failure("Not authorized.");
 
-  const parsed = z
-    .object({
-      email,
-      displayName: z.string().trim().min(2).max(120),
-      role: z.enum(["super_admin", "content_admin"]),
-    })
-    .safeParse(input);
-  if (!parsed.success) return failure("Check the admin details and try again.");
+  const parsed = inviteAdminSchema.safeParse(input);
+  if (!parsed.success) return failure(parsed.error.issues[0]?.message ?? "Check the admin details.");
+  const { email: normalizedEmail, displayName, role } = parsed.data;
 
   const admin = createAdminClient();
-  const invited = await admin.auth.admin.inviteUserByEmail(parsed.data.email, {
-    redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/admin/login`,
+  const { data: existing, error: lookupError } = await admin.auth.admin.listUsers({ perPage: 1000 });
+  if (lookupError) return failure("We could not check existing accounts. Please try again.");
+  const alreadyAdmin = (existing?.users ?? []).some(
+    (user) => user.email?.toLowerCase() === normalizedEmail,
+  );
+  if (alreadyAdmin) return failure("An account with that email already exists.");
+
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  const invited = await admin.auth.admin.inviteUserByEmail(normalizedEmail, {
+    data: { display_name: displayName, role },
+    redirectTo: `${siteUrl}/admin/set-password`,
   });
-  if (invited.error) {
-    return failure("The invitation could not be sent. Check the email address.");
-  }
+  if (invited.error) return failure("The invitation could not be sent. Check the email address.");
   if (!invited.data.user) return failure("The invitation could not be created.");
 
   const { error } = await admin
     .from("admin_profiles")
     .upsert(
-      {
-        id: invited.data.user.id,
-        display_name: parsed.data.displayName,
-        role: parsed.data.role,
-      },
+      { id: invited.data.user.id, display_name: displayName, role },
       { onConflict: "id" },
     );
-
   if (error) return failure("The user was invited but the profile could not be set.");
-  return { ok: true, message: "Invitation sent and role assigned." };
+  return { ok: true, message: "Invitation sent." };
+}
+
+export async function inviteAdminUser(input: {
+  email: string;
+  displayName: string;
+  role: "super_admin" | "content_admin";
+}): Promise<ActionResult> {
+  return sendInvite(input);
+}
+
+export async function resendAdminInvite(id: string): Promise<ActionResult> {
+  await assertSameOrigin();
+  const session = await requireSuperAdmin();
+  if (!canManageUsers(session.role)) return failure("Not authorized.");
+  if (!uuid.safeParse(id).success) return failure("Invalid admin ID.");
+
+  const admin = createAdminClient();
+  const { data: target, error: targetError } = await admin.auth.admin.getUserById(id);
+  if (targetError || !target.user) return failure("This administrator no longer exists.");
+  if (target.user.last_sign_in_at) return failure("This administrator has already activated their account.");
+  if (!target.user.email) return failure("No email address is stored for this administrator.");
+
+  const { data: profile } = await admin
+    .from("admin_profiles")
+    .select("display_name, role")
+    .eq("id", id)
+    .maybeSingle();
+  if (!profile) return failure("No admin profile exists for this account.");
+
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  const { error } = await admin.auth.admin.inviteUserByEmail(target.user.email, {
+    data: { display_name: profile.display_name, role: profile.role },
+    redirectTo: `${siteUrl}/admin/set-password`,
+  });
+  if (error) return failure("The invitation could not be resent.");
+  return { ok: true, message: "Invitation resent." };
+}
+
+export async function deleteAdminUser(id: string): Promise<ActionResult> {
+  await assertSameOrigin();
+  const session = await requireSuperAdmin();
+  if (!canManageUsers(session.role)) return failure("Not authorized.");
+  if (!uuid.safeParse(id).success) return failure("Invalid admin ID.");
+  if (id === session.userId) return failure("You cannot delete your own account.");
+
+  const admin = createAdminClient();
+  const { data: targetProfile, error: targetError } = await admin
+    .from("admin_profiles")
+    .select("role")
+    .eq("id", id)
+    .maybeSingle();
+  if (targetError) return failure("We could not look up that administrator.");
+  if (!targetProfile) return failure("This administrator has already been removed.");
+
+  if (targetProfile.role === "super_admin") {
+    const { count, error: countError } = await admin
+      .from("admin_profiles")
+      .select("id", { count: "exact", head: true })
+      .eq("role", "super_admin");
+    if (countError) return failure("We could not verify the remaining super admins.");
+    if ((count ?? 0) <= 1) return failure("You cannot delete the last super admin.");
+  }
+
+  const { error: authError } = await admin.auth.admin.deleteUser(id);
+  if (authError && !/not found|does not exist|user not found/i.test(authError.message)) {
+    return failure("The administrator account could not be deleted.");
+  }
+
+  const { error: profileError } = await admin.from("admin_profiles").delete().eq("id", id);
+  if (profileError) return failure("The account was removed but its profile could not be cleaned up.");
+
+  revalidatePath("/admin/users");
+  return { ok: true, message: "Administrator deleted." };
 }
 
 export async function saveAcademicLevelDetail(input: {

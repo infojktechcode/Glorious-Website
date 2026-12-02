@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { assertSameOrigin } from "@/lib/security/request";
+import { setPasswordSchema } from "@/lib/validations/admin-invite";
 
 const credentialsSchema = z.object({
   email: z.email("Enter a valid email address"),
@@ -32,6 +33,32 @@ export async function signIn(input: unknown): Promise<SignInResult> {
   }
 
   return { ok: true };
+}
+
+export type SetPasswordResult =
+  | { ok: true; next: string }
+  | { ok: false; error: string };
+
+/** Used only from the invite flow. The session cookie proves the invite. */
+export async function setAdminPassword(input: unknown): Promise<SetPasswordResult> {
+  await assertSameOrigin();
+  if (!isSupabaseConfigured()) return { ok: false, error: "Supabase is not configured." };
+
+  const parsed = setPasswordSchema.safeParse(input);
+  if (!parsed.success) {
+    const first = parsed.error.issues[0];
+    return { ok: false, error: first?.message ?? "Check your passwords." };
+  }
+
+  const supabase = await createClient();
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user) return { ok: false, error: "Your invitation is no longer valid. Request a new one." };
+
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) return { ok: false, error: "We could not set your password. Please request a new invitation." };
+
+  const enrolled = user.factors?.some((factor) => factor.factor_type === "totp");
+  return { ok: true, next: enrolled ? "/admin/mfa-enroll" : "/admin" };
 }
 
 export async function signOut(): Promise<void> {

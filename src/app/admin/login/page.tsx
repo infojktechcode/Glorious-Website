@@ -5,8 +5,13 @@ import { LoginForm } from "@/components/admin/login-form";
 import { school } from "@/lib/content/school";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
-export default function AdminLoginPage() {
+export default async function AdminLoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
   const configured = isSupabaseConfigured();
+  const { error } = await searchParams;
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-brand-deep px-4 py-12">
@@ -24,6 +29,11 @@ export default function AdminLoginPage() {
         </div>
 
         <div className="surface-card p-6 sm:p-8">
+          {error === "invite_expired" ? (
+            <Alert tone="error" title="Invitation expired">
+              This invitation link is invalid or has expired. Ask an administrator to resend your invitation.
+            </Alert>
+          ) : null}
           {configured ? (
             <LoginForm />
           ) : (
