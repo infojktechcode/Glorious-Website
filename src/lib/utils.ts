@@ -5,6 +5,11 @@ export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
 
+/** Build a wa.me link from the configured number and message. */
+export function whatsappHref(number: string, message: string): string {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+
 /** Convert a supplied Kenyan 07… number to an international tel: href. */
 export function toTelHref(phone: string): string {
   const digits = phone.replace(/[^\d]/g, "");

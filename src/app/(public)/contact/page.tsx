@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/shared/page-hero";
+import { MapCard } from "@/components/shared/map-card";
 import { school } from "@/lib/content/school";
-import { toTelHref } from "@/lib/utils";
+import { toTelHref, whatsappHref } from "@/lib/utils";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = createMetadata({
@@ -51,10 +52,17 @@ export default function ContactPage() {
                   </ul>
                 </div>
               </div>
-              <p className="mt-4 flex items-start gap-2 border-t border-brand-line pt-4 text-xs text-slate-500">
-                <MessageSquare className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                WhatsApp links will be added once the school confirms which
-                numbers are WhatsApp-enabled.
+              <p className="mt-4 border-t border-brand-line pt-4 text-xs text-slate-500">
+                You can also{" "}
+                <a
+                  href={whatsappHref(school.whatsapp.number, school.whatsapp.message)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-brand-navy underline underline-offset-2"
+                >
+                  message us on WhatsApp
+                </a>
+                .
               </p>
             </div>
 
@@ -73,18 +81,7 @@ export default function ContactPage() {
           </div>
 
           <div>
-            <div
-              className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-brand-navy/20 bg-white p-6 text-center"
-              role="img"
-              aria-label="Map placeholder. No verified map coordinates have been configured."
-            >
-              <MapPin className="h-8 w-8 text-brand-navy" aria-hidden="true" />
-              <p className="font-semibold text-brand-deep">Map placeholder</p>
-              <p className="max-w-xs text-sm text-slate-500">
-                No verified map coordinates are configured. The school is in{" "}
-                {school.location}.
-              </p>
-            </div>
+            <MapCard />
             <p className="mt-4 text-sm text-slate-600">
               For admissions, use the{" "}
               <a href="/admissions" className="font-semibold text-brand-navy underline">

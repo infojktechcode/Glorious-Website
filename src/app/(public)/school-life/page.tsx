@@ -26,7 +26,7 @@ const activities = [
   },
   {
     icon: Trophy,
-    title: "Sports & extracurricular activities",
+    title: "Sports & Activities",
     text: "Opportunities for learners to participate in sport and activities beyond the classroom.",
   },
 ];

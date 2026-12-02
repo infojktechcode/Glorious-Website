@@ -4,7 +4,12 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { BootLoader } from "@/components/shared/boot-loader";
 import { school } from "@/lib/content/school";
-import { siteUrl } from "@/lib/seo/metadata";
+import {
+  shareImage,
+  shareImageUrl,
+  siteUrl,
+  twitterCard,
+} from "@/lib/seo/metadata";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -21,7 +26,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${school.name} — ${school.tagline}`,
+    default: "Glorious Group of Schools | Playgroup to Grade 9, Kitengela",
     template: `%s | ${school.name}`,
   },
   description: `${school.name} in ${school.location}. ${school.levels.join(", ")}. ${school.admissions}.`,
@@ -30,9 +35,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_KE",
     siteName: school.name,
-    title: `${school.name} — ${school.tagline}`,
+    title: "Glorious Group of Schools | Playgroup to Grade 9, Kitengela",
     description: `${school.name} in ${school.location}. ${school.admissions}.`,
     url: siteUrl,
+    images: [
+      {
+        url: shareImageUrl,
+        width: shareImage.width,
+        height: shareImage.height,
+        alt: shareImage.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: twitterCard,
+    title: "Glorious Group of Schools | Playgroup to Grade 9, Kitengela",
+    description: `${school.name} in ${school.location}. ${school.admissions}.`,
+    images: [{ url: shareImageUrl, alt: shareImage.alt }],
   },
   robots: { index: true, follow: true },
   icons: {

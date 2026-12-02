@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { MapCard } from "@/components/shared/map-card";
 import { toTelHref } from "@/lib/utils";
 
 export function ContactStrip({ settings }: { settings: import("@/features/content/settings-queries").PublicSettings }) {
@@ -41,6 +42,10 @@ export function ContactStrip({ settings }: { settings: import("@/features/conten
               {settings.email}
             </a>
           </div>
+        </div>
+        <div className="mt-2 space-y-3 sm:col-span-3">
+          <h3 className="text-sm font-bold text-brand-deep">Find us on the map</h3>
+          <MapCard aspect="16:9" />
         </div>
         <Link
           href="/contact"

@@ -5,7 +5,7 @@ import { school } from "@/lib/content/school";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = createMetadata({
-  title: "Balanced Diet & Learner Wellbeing",
+  title: "Balanced Diet",
   description: `${school.name} offers learners a balanced diet as part of supporting their health and wellbeing.`,
   path: "/school-meals",
 });

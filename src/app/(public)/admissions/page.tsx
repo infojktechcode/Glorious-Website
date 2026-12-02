@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CheckCircle2, Mail, Phone } from "lucide-react";
 import { PageHero } from "@/components/shared/page-hero";
 import { EnquiryForm } from "@/components/admissions/enquiry-form";
+import { AdmissionsInformation } from "@/components/admissions/admissions-information";
 import { school } from "@/lib/content/school";
 import { toTelHref } from "@/lib/utils";
 import { createMetadata } from "@/lib/seo/metadata";
@@ -90,6 +91,8 @@ export default async function AdmissionsPage() {
           </aside>
         </div>
       </section>
+
+      <AdmissionsInformation />
     </>
   );
 }

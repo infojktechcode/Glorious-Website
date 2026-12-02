@@ -15,6 +15,15 @@ export const school = {
   admissionsCta: "Enquire Today",
   phones: ["0708255641", "0798313906"] as const,
   email: "gloriousgroupofschool001@gmail.com",
+  // Single source of truth for the WhatsApp button and enquiry links.
+  whatsapp: {
+    number: "254708255641",
+    message:
+      "Hello, I would like to enquire about admission at Glorious Group of Schools.",
+  },
+  // TODO(school): replace with the school's exact Google Maps pin when available.
+  // Until then we use the verified area name rather than inventing coordinates.
+  mapQuery: "Sixers, Kitengela, Kenya",
   levels: [
     "Playgroup",
     "PP1",
