@@ -41,10 +41,13 @@ export function AdminNav({ role }: { role: AdminRole }) {
             href={link.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white",
-              active && "bg-white/15 text-white",
+              "relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition-all duration-200 hover:bg-white/10 hover:text-white",
+              active && "bg-white/15 text-white shadow-sm ring-1 ring-white/10",
             )}
           >
+            {active ? (
+              <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-brand-gold" aria-hidden="true" />
+            ) : null}
             <link.icon className="h-4 w-4" aria-hidden="true" />
             {link.label}
           </Link>

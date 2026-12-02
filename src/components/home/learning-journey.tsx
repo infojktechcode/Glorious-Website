@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/shared/reveal";
 import { levels } from "@/lib/content/levels";
 
 export function LearningJourney() {
@@ -28,9 +29,10 @@ export function LearningJourney() {
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {levels.map((level, index) => (
             <li key={level.slug}>
+              <Reveal delay={index * 70}>
               <Link
                 href={`/academics/${level.slug}`}
-                className="surface-card group flex h-full flex-col p-5 transition-all hover:-translate-y-0.5 hover:border-brand-navy/30 hover:shadow-lift"
+                className="surface-card group flex h-full flex-col p-5"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-brand-green">
@@ -57,6 +59,7 @@ export function LearningJourney() {
                   />
                 </span>
               </Link>
+              </Reveal>
             </li>
           ))}
         </ol>

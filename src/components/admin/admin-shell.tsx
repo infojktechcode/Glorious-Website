@@ -17,7 +17,7 @@ export function AdminShell({
   return (
     <div className="min-h-screen bg-brand-soft">
       <div className="lg:flex">
-        <aside className="bg-brand-deep text-white lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0">
+        <aside className="bg-gradient-to-b from-brand-deep to-[#0e2942] text-white lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:border-r lg:border-white/10">
           <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
             <Image
               src="/images/branding/school-logo.jpg"
@@ -37,7 +37,7 @@ export function AdminShell({
         </aside>
 
         <div className="min-w-0 flex-1">
-          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-line bg-white px-5 py-4">
+          <header className="glass-panel sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 rounded-none border-x-0 border-t-0 px-5 py-4 sm:px-8">
             <div>
               <p className="text-sm font-semibold text-brand-deep">
                 {session.displayName}

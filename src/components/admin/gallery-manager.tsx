@@ -114,6 +114,11 @@ export function MediaUploader({
         Publish to the public gallery
       </label>
 
+      {pending ? (
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-brand-line" role="progressbar" aria-label="Uploading image">
+          <div className="h-full w-2/3 animate-pulse rounded-full bg-brand-green" />
+        </div>
+      ) : null}
       <Button type="submit" variant="green" disabled={pending}>
         {pending ? "Uploading…" : "Upload image"}
       </Button>

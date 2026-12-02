@@ -41,7 +41,7 @@ export function WhyGlorious({ settings }: { settings: PublicSettings }) {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((pillar) => (
             <div key={pillar.title} className="surface-card p-5">
-              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy">
+              <span data-card-icon="" className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy">
                 <pillar.icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="mt-4 font-semibold text-brand-deep">{pillar.title}</h3>

@@ -45,7 +45,7 @@ export function ImagePlaceholder({
   return (
     <div
       className={cn(
-        "relative flex w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-brand-navy/20 bg-white text-center",
+        "relative flex w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-brand-navy/20 bg-gradient-to-br from-white to-brand-soft text-center",
         ratio === "16:9" ? "aspect-[16/9]" : "aspect-[4/3]",
         isCompact ? "px-4" : "px-6",
         className,

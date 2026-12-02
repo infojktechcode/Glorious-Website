@@ -104,6 +104,11 @@ function ImageUploader({ onUploaded, id }: { onUploaded: (path: string) => void;
       <FeedbackAlert feedback={feedback} />
       <Label htmlFor={id}>Upload programme image</Label>
       <Input ref={fileRef} id={id} type="file" accept="image/jpeg,image/png,image/webp" />
+      {pending ? (
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-brand-line" role="progressbar" aria-label="Uploading image">
+          <div className="h-full w-2/3 animate-pulse rounded-full bg-brand-green" />
+        </div>
+      ) : null}
       <Button type="button" size="sm" variant="outline" disabled={pending} onClick={run}>
         <Upload className="h-3.5 w-3.5" aria-hidden="true" />
         {pending ? "Uploading…" : "Upload image"}

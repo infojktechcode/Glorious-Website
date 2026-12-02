@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -13,15 +13,28 @@ import { cn, toTelHref } from "@/lib/utils";
 
 export function SiteHeader({ settings }: { settings: PublicSettings }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const primaryPhone = settings.phones[0] ?? school.phones[0];
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 120);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   function isActive(href: string): boolean {
     return href === "/" ? pathname === "/" : pathname.startsWith(href);
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 shadow-[0_1px_0_rgba(11,47,85,0.08)] backdrop-blur">
+    <header
+      className={cn(
+        "sticky top-0 z-50 bg-white/95 shadow-[0_1px_0_rgba(21,54,87,0.08)] backdrop-blur transition-all duration-300",
+        scrolled && "header-scrolled",
+      )}
+    >
       <AnnouncementBar text={settings.announcement} />
       <div className="container-site flex h-[4.5rem] items-center justify-between gap-4">
         <Link
@@ -55,7 +68,7 @@ export function SiteHeader({ settings }: { settings: PublicSettings }) {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-2 text-[0.82rem] font-semibold text-brand-ink transition-colors hover:bg-brand-soft hover:text-brand-navy",
+                "nav-link rounded-md px-3 py-2 text-[0.82rem] font-semibold text-brand-ink transition-colors hover:bg-brand-soft hover:text-brand-navy",
                 isActive(item.href) && "bg-brand-soft text-brand-navy",
               )}
             >
@@ -72,7 +85,7 @@ export function SiteHeader({ settings }: { settings: PublicSettings }) {
             <Phone className="h-4 w-4" aria-hidden="true" />
             {primaryPhone}
           </a>
-          <Button asChild variant="green" size="sm">
+          <Button asChild variant="green" size="sm" className="cta-pulse">
             <Link href="/admissions">{school.admissionsCta}</Link>
           </Button>
         </div>
@@ -97,7 +110,7 @@ export function SiteHeader({ settings }: { settings: PublicSettings }) {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-brand-line bg-white lg:hidden"
+          className="toast-in border-t border-brand-line bg-white/95 backdrop-blur-lg lg:hidden"
         >
           <div className="container-site grid gap-1 py-4">
             {publicNav.map((item) => (

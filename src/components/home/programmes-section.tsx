@@ -42,7 +42,7 @@ export function ProgrammesSection() {
           <div className="mt-7 space-y-3">
             {programmes.map((item) => (
               <div key={item.title} className="surface-card flex gap-4 p-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-green/10 text-brand-green">
+                <span data-card-icon="" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-green/10 text-brand-green">
                   <item.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>

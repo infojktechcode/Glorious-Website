@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { Reveal } from "@/components/shared/reveal";
 import { cn } from "@/lib/utils";
 
 export interface ProgressionStage {
@@ -37,6 +38,7 @@ export function CurriculumProgression({ stages }: { stages: ProgressionStage[] }
             const isActive = index === selected;
             return (
               <li key={stage.slug} className="min-w-[11rem] flex-1 sm:min-w-0">
+                <Reveal delay={index * 60}>
                 <button
                   type="button"
                   onClick={() => setSelected(index)}
@@ -81,6 +83,7 @@ export function CurriculumProgression({ stages }: { stages: ProgressionStage[] }
                     )}
                   </span>
                 </button>
+                </Reveal>
               </li>
             );
           })}

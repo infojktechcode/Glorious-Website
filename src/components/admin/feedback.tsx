@@ -16,7 +16,7 @@ export function useFeedback() {
 export function FeedbackAlert({ feedback }: { feedback: Feedback | null }) {
   if (!feedback) return null;
   return (
-    <Alert tone={feedback.tone} title={feedback.tone === "success" ? "Saved" : "Error"}>
+    <Alert tone={feedback.tone} title={feedback.tone === "success" ? "Saved" : "Error"} className="toast-in">
       {feedback.message}
     </Alert>
   );

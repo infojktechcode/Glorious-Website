@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, FileText, Image as ImageIcon, Mail } from "lucide-react";
+import { ArrowUpRight, CalendarDays, FileText, Image as ImageIcon, Mail, UsersRound } from "lucide-react";
 import { AdminPageHeader } from "@/components/admin/page-header";
 import { Badge } from "@/components/ui/badge";
 import { createClient } from "@/lib/supabase/server";
@@ -35,9 +35,12 @@ export default async function AdminDashboardPage() {
 
       <div className="grid gap-4 sm:grid-cols-3">
         {stats.map((stat) => (
-          <Link key={stat.label} href={stat.href} className="surface-card p-5">
+          <Link key={stat.label} href={stat.href} className="surface-card relative overflow-hidden p-5">
+            <span className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-brand-green to-brand-gold" aria-hidden="true" />
             <div className="flex items-center justify-between">
-              <stat.icon className="h-5 w-5 text-brand-navy" aria-hidden="true" />
+              <span data-card-icon="" className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-navy/8 text-brand-navy">
+                <stat.icon className="h-5 w-5" aria-hidden="true" />
+              </span>
               <ArrowUpRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
             </div>
             <p className="mt-4 text-3xl font-bold text-brand-deep">{stat.value}</p>
@@ -45,6 +48,26 @@ export default async function AdminDashboardPage() {
           </Link>
         ))}
       </div>
+
+      <section className="mt-7" aria-labelledby="quick-actions-heading">
+        <h2 id="quick-actions-heading" className="heading-display mb-4 text-xl">Quick actions</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { href: "/admin/news", label: "Write news", icon: FileText },
+            { href: "/admin/events", label: "Add event", icon: CalendarDays },
+            { href: "/admin/gallery", label: "Upload photo", icon: ImageIcon },
+            { href: "/admin/users", label: "Manage staff", icon: UsersRound },
+          ].map((action) => (
+            <Link key={action.href} href={action.href} className="surface-card flex items-center gap-3 p-4 text-sm font-semibold text-brand-deep">
+              <span data-card-icon="" className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-green/10 text-brand-green">
+                <action.icon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              {action.label}
+              <ArrowUpRight className="ml-auto h-4 w-4 text-brand-navy" aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section className="surface-card mt-7 p-5">
         <div className="flex items-center justify-between">
