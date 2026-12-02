@@ -40,10 +40,10 @@ export function Hero({ settings }: { settings: PublicSettings }) {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">
               {settings.slogan ?? "Excellence in Learning. Success for Life."}
             </p>
-            <h1 className="heading-display mt-4 max-w-2xl text-[2.6rem] leading-[1.08] text-white sm:text-5xl lg:text-[3.6rem] [text-shadow:0_10px_30px_rgba(0,0,0,0.25)]">
+            <h1 className="hero-heading heading-display mt-4 max-w-2xl text-[2.6rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] [text-shadow:0_10px_30px_rgba(0,0,0,0.25)]">
               {settings.tagline ?? "Nurturing Bright Minds, Building Confident Futures."}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+            <p className="hero-supporting mt-5 max-w-xl text-base leading-relaxed sm:text-lg">
               {settings.welcomeLead ?? "Give Your Child a Brighter Tomorrow."} {settings.welcomeSub ?? "Your Child's Future Starts Here!"} From Playgroup through Grade
               9, we nurture bright minds and build confident futures.
             </p>

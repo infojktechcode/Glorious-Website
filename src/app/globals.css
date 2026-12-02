@@ -85,6 +85,18 @@ body {
   line-height: 1.12;
 }
 
+/* Scoped hero overrides: these follow .heading-display so white wins on navy. */
+.hero-heading {
+  color: #ffffff;
+  opacity: 1;
+  font-weight: 700;
+}
+
+.hero-supporting {
+  color: #f1f5f9;
+  opacity: 1;
+}
+
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.2em;

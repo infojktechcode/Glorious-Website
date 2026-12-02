@@ -130,7 +130,27 @@ Additional checks:
 
 ---
 
-## 9. Intentionally unchanged elements
+## 9. Hero heading visibility fix (2 December 2026)
+
+**Diagnosis:** the hero heading was not partially transparent. Computed styles showed `opacity: 1`, the `Reveal` wrapper had reached `is-visible`, decorative circles were behind the content, and the gold tagline was correct. The actual cause was CSS source order: the global `.heading-display` rule (`color: var(--color-brand-deep)`, `#153657`) is defined after Tailwind utilities, so it overrode the heading's `text-white` class. The result was dark navy text on a dark navy hero background.
+
+**Fix (scoped to the hero only):**
+- Added `.hero-heading { color: #ffffff; opacity: 1; font-weight: 700; }` after `.heading-display` in `globals.css`.
+- Added `.hero-supporting { color: #f1f5f9; opacity: 1; }` after `.heading-display` in `globals.css`.
+- Applied those two classes to the existing hero `<h1>` and supporting `<p>`; no wording, layout, animation or other component was changed.
+
+**Verification:** computed styles at 1440px, 834px and 390px:
+- Heading: `rgb(255,255,255)`, opacity `1`, weight `700`.
+- Supporting paragraph: `rgb(241,245,249)`, opacity `1`.
+- Gold tagline: unchanged `rgb(217,175,53)`, opacity `1`.
+- Reveal wrapper reached `is-visible` in all viewports; reduced-motion mode kept heading and wrapper opacity at `1`.
+- Browser console: no errors in any viewport.
+
+`npm run lint`, `npm run typecheck` and `npm run build` all pass after the fix.
+
+---
+
+## 10. Intentionally unchanged elements
 
 - All school content, slogans, contacts, curriculum wording and image-placeholder honesty.
 - All routes, metadata, sitemap and robots configuration.
