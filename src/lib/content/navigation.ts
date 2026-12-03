@@ -39,7 +39,6 @@ export const publicNav: readonly NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/academics", label: "Academics", menu: "academics" },
-  { href: "/admissions", label: "Admissions" },
   { href: "/facilities", label: "Facilities" },
   { href: "/school-life", label: "School Life" },
   { href: "/gallery", label: "Gallery" },

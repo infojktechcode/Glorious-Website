@@ -121,10 +121,16 @@ test("academics dropdown links to the overview and supports the keyboard", async
     "href",
     "/academics",
   );
-  await expect(nav.getByRole("link", { name: "Admissions", exact: true })).toHaveAttribute(
-    "href",
-    "/admissions",
-  );
+  await expect(nav.getByRole("link", { name: "Admissions", exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("banner").getByRole("link", { name: "Enquire Today" }),
+  ).toHaveAttribute("href", "/admissions");
+  await expect(
+    page.getByRole("banner").getByRole("link", { name: /Enquire now/i }),
+  ).toHaveAttribute("href", "/admissions");
+  await expect(
+    page.getByRole("contentinfo").getByRole("link", { name: "Admissions", exact: true }),
+  ).toHaveAttribute("href", "/admissions");
 
   const toggle = nav.getByRole("button", { name: /academics menu/i });
   await expect(toggle).toHaveAttribute("aria-haspopup", "menu");
@@ -147,6 +153,7 @@ test("mobile academics submenu opens on tap", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
+  await expect(mobileNav.getByRole("link", { name: "Admissions", exact: true })).toHaveCount(0);
   const toggle = mobileNav.getByRole("button", { name: /academics menu/i });
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await toggle.click();
