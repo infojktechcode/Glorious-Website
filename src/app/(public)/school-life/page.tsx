@@ -4,6 +4,7 @@ import { Globe2, PartyPopper, Trophy } from "lucide-react";
 import { PageHero } from "@/components/shared/page-hero";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
 import { CtaBanner } from "@/components/shared/cta-banner";
+import { hasSchoolPhotos } from "@/lib/content/photos";
 import { school } from "@/lib/content/school";
 import { createMetadata } from "@/lib/seo/metadata";
 
@@ -56,29 +57,33 @@ export default function SchoolLifePage() {
           ))}
         </div>
 
-        <div className="container-site mt-10">
-          <ImagePlaceholder
-            category="sports-events"
-            title="Sports, events and extracurricular activities"
-            description="Authorised event photographs will replace this placeholder."
-            aspectRatio="16:9"
-          />
-        </div>
+        {hasSchoolPhotos ? (
+          <div className="container-site mt-10">
+            <ImagePlaceholder
+              category="sports-events"
+              title="Sports, events and extracurricular activities"
+              description="Authorised event photographs will replace this placeholder."
+              aspectRatio="16:9"
+            />
+          </div>
+        ) : null}
 
-        <div className="container-site mt-10 grid gap-5 lg:grid-cols-2">
-          <ImagePlaceholder
-            category="learners"
-            title="Learners in their school uniforms"
-            description="Approved photograph to be added."
-            aspectRatio="4:3"
-          />
-          <ImagePlaceholder
-            category="teachers"
-            title="Teachers interacting with learners"
-            description="Approved photograph to be added."
-            aspectRatio="4:3"
-          />
-        </div>
+        {hasSchoolPhotos ? (
+          <div className="container-site mt-10 grid gap-5 lg:grid-cols-2">
+            <ImagePlaceholder
+              category="learners"
+              title="Learners in their school uniforms"
+              description="Approved photograph to be added."
+              aspectRatio="4:3"
+            />
+            <ImagePlaceholder
+              category="teachers"
+              title="Teachers interacting with learners"
+              description="Approved photograph to be added."
+              aspectRatio="4:3"
+            />
+          </div>
+        ) : null}
 
         <div className="container-site mt-8 space-y-2 text-sm text-slate-600">
           <p>

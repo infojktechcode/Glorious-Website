@@ -108,9 +108,7 @@ export function SimpleRecordEditor({ initial }: { initial: SimpleRecordInitial }
             onChange={(event) => setIconKey(event.target.value as IconKey)}
             className="h-11 w-full rounded-lg border border-brand-line bg-white px-3 text-sm"
           >
-            <option value="tv">TV learning centre</option>
             <option value="cctv">CCTV</option>
-            <option value="health">Health</option>
             <option value="counselling">Counselling</option>
           </select>
         </div>

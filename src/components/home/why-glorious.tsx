@@ -1,7 +1,5 @@
 import { HeartHandshake, Lightbulb, Sparkles, TrendingUp, type LucideIcon } from "lucide-react";
-import { school } from "@/lib/content/school";
 import { wholeLearner, type WholeLearnerPillar } from "@/lib/content/whole-learner";
-import type { PublicSettings } from "@/features/content/settings-queries";
 
 const icons: Record<WholeLearnerPillar["id"], LucideIcon> = {
   learning: Lightbulb,
@@ -10,7 +8,7 @@ const icons: Record<WholeLearnerPillar["id"], LucideIcon> = {
   growth: TrendingUp,
 };
 
-export function WhyGlorious({ settings }: { settings: PublicSettings }) {
+export function WhyGlorious() {
   const { pillars, quote } = wholeLearner;
   const showQuote = quote.text.trim() && quote.name.trim() && quote.role.trim();
 
@@ -23,7 +21,7 @@ export function WhyGlorious({ settings }: { settings: PublicSettings }) {
             Nurturing the whole learner
           </h2>
           <p className="mt-3 text-slate-600">
-            {settings.slogan ?? school.slogan} We are committed to a well-rounded school experience.
+            We are committed to a well-rounded school experience.
           </p>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

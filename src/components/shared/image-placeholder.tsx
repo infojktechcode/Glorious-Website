@@ -4,6 +4,7 @@ import {
   getCategoryDefinition,
   type GalleryCategoryKey,
 } from "@/lib/content/gallery-categories";
+import { hasSchoolPhotos } from "@/lib/content/photos";
 import { cn } from "@/lib/utils";
 
 interface ImagePlaceholderProps {
@@ -34,6 +35,9 @@ export function ImagePlaceholder({
   icon,
   className,
 }: ImagePlaceholderProps) {
+  // Single flag: no approved photos yet, so no placeholder is rendered.
+  if (!hasSchoolPhotos) return null;
+
   const definition = category ? getCategoryDefinition(category) : undefined;
   const Icon = icon ?? definition?.icon ?? ImageIcon;
   const ratio = aspectRatio ?? definition?.aspectRatio ?? "4:3";

@@ -6,7 +6,9 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { Button } from "@/components/ui/button";
+import { hasSchoolPhotos } from "@/lib/content/photos";
 import { school } from "@/lib/content/school";
+import { cn } from "@/lib/utils";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = createMetadata({
@@ -26,7 +28,12 @@ export default function AboutPage() {
       />
 
       <section className="section-padding bg-white">
-        <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div
+          className={cn(
+            "container-site grid items-center gap-10",
+            hasSchoolPhotos && "lg:grid-cols-2 lg:gap-16",
+          )}
+        >
           <div>
             <p className="eyebrow">Who we are</p>
             <h2 className="heading-display mt-2 text-2xl sm:text-3xl">
@@ -93,14 +100,16 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
-          <div className="mt-10">
-            <ImagePlaceholder
-              category="campus"
-              title="School buildings and compound"
-              description="Campus photograph to be added after school approval."
-              aspectRatio="16:9"
-            />
-          </div>
+          {hasSchoolPhotos ? (
+            <div className="mt-10">
+              <ImagePlaceholder
+                category="campus"
+                title="School buildings and compound"
+                description="Campus photograph to be added after school approval."
+                aspectRatio="16:9"
+              />
+            </div>
+          ) : null}
           <div className="mt-8 text-center">
             <Button asChild variant="outline">
               <Link href="/academics">Explore our academics</Link>

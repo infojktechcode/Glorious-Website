@@ -14,7 +14,9 @@ import {
   schoolValues,
 } from "@/lib/content/curriculum";
 import { levels as staticLevels } from "@/lib/content/levels";
+import { hasSchoolPhotos } from "@/lib/content/photos";
 import { school } from "@/lib/content/school";
+import { cn } from "@/lib/utils";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const revalidate = 300;
@@ -186,7 +188,12 @@ export default async function AcademicsPage() {
       </section>
 
       <section className="section-padding bg-white">
-        <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div
+          className={cn(
+            "container-site grid gap-10",
+            hasSchoolPhotos && "lg:grid-cols-2 lg:gap-16",
+          )}
+        >
           <div>
             <p className="eyebrow">Competency-based education</p>
             <h2 className="heading-display mt-2 text-2xl sm:text-3xl">

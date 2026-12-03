@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Globe2, PartyPopper, Trophy } from "lucide-react";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
+import { hasSchoolPhotos } from "@/lib/content/photos";
+import { cn } from "@/lib/utils";
 
 const programmes = [
   {
@@ -23,7 +25,12 @@ const programmes = [
 export function ProgrammesSection() {
   return (
     <section className="section-padding bg-white">
-      <div className="container-site grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
+      <div
+        className={cn(
+          "container-site grid gap-10",
+          hasSchoolPhotos && "lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16",
+        )}
+      >
         <ImagePlaceholder
           category="sports-events"
           title="Sports, events & extracurricular activities"

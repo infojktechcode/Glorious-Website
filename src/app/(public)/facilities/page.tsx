@@ -4,12 +4,13 @@ import { PageHero } from "@/components/shared/page-hero";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { facilities } from "@/lib/content/facilities";
+import { hasSchoolPhotos } from "@/lib/content/photos";
 import { school } from "@/lib/content/school";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = createMetadata({
   title: "Facilities",
-  description: `Facilities at ${school.name}: Modern TV Learning Centre, CCTV surveillance, nurse station and first aid, and guidance and counselling.`,
+  description: `Facilities at ${school.name}: CCTV surveillance and guidance and counselling.`,
   path: "/facilities",
 });
 
@@ -40,20 +41,22 @@ export default function FacilitiesPage() {
           ))}
         </div>
 
-        <div className="container-site mt-10 grid gap-5 lg:grid-cols-2">
-          <ImagePlaceholder
-            category="classrooms"
-            title="Classrooms & computer laboratory"
-            description="Approved photograph to be added."
-            aspectRatio="4:3"
-          />
-          <ImagePlaceholder
-            category="campus"
-            title="School buildings and compound"
-            description="Approved photograph to be added."
-            aspectRatio="4:3"
-          />
-        </div>
+        {hasSchoolPhotos ? (
+          <div className="container-site mt-10 grid gap-5 lg:grid-cols-2">
+            <ImagePlaceholder
+              category="classrooms"
+              title="Classrooms & computer laboratory"
+              description="Approved photograph to be added."
+              aspectRatio="4:3"
+            />
+            <ImagePlaceholder
+              category="campus"
+              title="School buildings and compound"
+              description="Approved photograph to be added."
+              aspectRatio="4:3"
+            />
+          </div>
+        ) : null}
 
         <div className="container-site mt-8 text-center">
           <Link

@@ -21,7 +21,9 @@ export function CtaBanner({
           <h2 className="heading-display text-2xl text-white sm:text-3xl">
             {title}
           </h2>
-          <p className="mt-2 text-brand-soft/85">{description}</p>
+          {description ? (
+            <p className="mt-2 text-brand-soft/85">{description}</p>
+          ) : null}
         </div>
         <Button asChild variant="gold" size="lg">
           <Link href="/admissions">

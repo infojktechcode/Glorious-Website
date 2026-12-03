@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
 import { galleryCategories } from "@/lib/content/gallery-categories";
+import { hasSchoolPhotos } from "@/lib/content/photos";
 
 export function GalleryPreview() {
+  // The five-tile strip is only meaningful once real photographs exist.
+  if (!hasSchoolPhotos) return null;
+
   return (
     <section className="section-padding bg-brand-soft">
       <div className="container-site">

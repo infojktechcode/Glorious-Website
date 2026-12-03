@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { footerNav, publicNav, school } from "@/lib/content/school";
+import { publicNav } from "@/lib/content/navigation";
+import { footerNav, school } from "@/lib/content/school";
 import type { PublicSettings } from "@/features/content/settings-queries";
 import { toTelHref } from "@/lib/utils";
 
@@ -21,7 +22,6 @@ export function SiteFooter({ settings }: { settings: PublicSettings }) {
             <span className="text-base font-bold text-white">{school.name}</span>
           </div>
           <p className="mt-4 font-display text-lg text-white">{settings.motto}</p>
-          <p className="mt-2 text-sm text-slate-300">{settings.slogan}</p>
         </div>
 
         <nav aria-label="Footer navigation">

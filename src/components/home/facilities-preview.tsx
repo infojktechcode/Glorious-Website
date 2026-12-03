@@ -1,11 +1,18 @@
 import Link from "next/link";
 import { facilities } from "@/lib/content/facilities";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
+import { hasSchoolPhotos } from "@/lib/content/photos";
+import { cn } from "@/lib/utils";
 
 export function FacilitiesPreview() {
   return (
     <section className="section-padding bg-white">
-      <div className="container-site grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div
+        className={cn(
+          "container-site grid gap-10",
+          hasSchoolPhotos && "lg:grid-cols-2 lg:items-center lg:gap-16",
+        )}
+      >
         <div>
           <p className="eyebrow">Facilities & learner welfare</p>
           <h2 className="heading-display mt-2 text-2xl sm:text-3xl lg:text-[2.35rem]">

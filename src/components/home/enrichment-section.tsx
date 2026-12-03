@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ArrowUpRight, Languages, Laptop } from "lucide-react";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
+import { hasSchoolPhotos } from "@/lib/content/photos";
 import { school } from "@/lib/content/school";
+import { cn } from "@/lib/utils";
 
 const enrichmentItems = [
   {
@@ -21,7 +23,12 @@ const enrichmentItems = [
 export function EnrichmentSection({ settings }: { settings: import("@/features/content/settings-queries").PublicSettings }) {
   return (
     <section className="section-padding bg-brand-navy">
-      <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div
+        className={cn(
+          "container-site grid items-center gap-10",
+          hasSchoolPhotos && "lg:grid-cols-2 lg:gap-16",
+        )}
+      >
         <div>
           <p className="eyebrow !text-brand-gold">Learning enrichment</p>
           <h2 className="heading-display mt-2 text-2xl text-white sm:text-3xl lg:text-[2.35rem]">

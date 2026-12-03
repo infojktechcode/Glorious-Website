@@ -12,7 +12,9 @@ import { CtaBanner } from "@/components/shared/cta-banner";
 import { ContactStrip } from "@/components/shared/contact-strip";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
 import { Button } from "@/components/ui/button";
+import { hasSchoolPhotos } from "@/lib/content/photos";
 import { school } from "@/lib/content/school";
+import { cn } from "@/lib/utils";
 import { getPublicSettings } from "@/features/content/settings-queries";
 
 export default async function HomePage() {
@@ -24,7 +26,12 @@ export default async function HomePage() {
       <QuickFacts settings={settings} />
 
       <section className="section-padding bg-white">
-        <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div
+          className={cn(
+            "container-site grid items-center gap-10",
+            hasSchoolPhotos && "lg:grid-cols-2 lg:gap-16",
+          )}
+        >
           <ImagePlaceholder
             category="teachers"
             title="Welcome from Glorious Group of Schools"
@@ -34,11 +41,8 @@ export default async function HomePage() {
           <div>
             <p className="eyebrow">Welcome</p>
             <h2 className="heading-display mt-2 text-2xl sm:text-3xl lg:text-[2.35rem]">
-              {settings.welcomeLead ?? school.welcomeLead}
+              Welcome to Glorious Group of Schools
             </h2>
-            <p className="mt-4 text-lg font-medium text-brand-navy">
-              {settings.welcomeSub ?? school.welcomeSub}
-            </p>
             <p className="mt-4 leading-relaxed text-slate-600">
               {school.name} is a school in {settings.location}, welcoming learners
               from Playgroup through Grade 9. Our aim is expressed in our motto:
@@ -55,13 +59,17 @@ export default async function HomePage() {
       </section>
 
       <LearningJourney />
-      <WhyGlorious settings={settings} />
+      <WhyGlorious />
       <FacilitiesPreview />
       <EnrichmentSection settings={settings} />
       <ProgrammesSection />
       <NutritionSection />
       <GalleryPreview />
-      <CtaBanner admissionsCta={settings.admissionsCta} />
+      <CtaBanner
+        title="Ready to enquire about admission?"
+        description=""
+        admissionsCta={settings.admissionsCta}
+      />
       <ContactStrip settings={settings} />
     </>
   );

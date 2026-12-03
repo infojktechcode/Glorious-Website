@@ -33,12 +33,8 @@ on conflict (slug) do nothing;
 insert into public.facilities (title, description, icon_key, sort_order, is_published)
 select v.title, v.description, v.icon_key, v.sort_order, v.is_published
 from (values
-  ('Modern TV Learning Centre',
-   'A dedicated learning centre supporting teaching and learning at the school.', 'tv', 1, true),
   ('CCTV Surveillance',
    'CCTV surveillance helps keep the school environment safe and secure.', 'cctv', 2, true),
-  ('Nurse Station & First Aid',
-   'A nurse station and first aid kit support learners’ health and wellbeing on campus.', 'health', 3, true),
   ('Guidance & Counselling',
    'Guiding and counselling services are available to support learners.', 'counselling', 4, true)
 ) as v(title, description, icon_key, sort_order, is_published)

@@ -33,11 +33,9 @@ describe("approved content invariants", () => {
     expect(detailText).toContain("German lessons");
   });
 
-  it("only lists facilities supplied by the school", () => {
+  it("only lists facilities the school actually has", () => {
     expect(facilities.map((facility) => facility.title)).toEqual([
-      "Modern TV Learning Centre",
       "CCTV Surveillance",
-      "Nurse Station & First Aid",
       "Guidance & Counselling",
     ]);
   });

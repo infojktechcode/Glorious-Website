@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
+import { hasSchoolPhotos } from "@/lib/content/photos";
+import { cn } from "@/lib/utils";
 import type { PublicSettings } from "@/features/content/settings-queries";
 
 function enterDelay(ms: number) {
@@ -26,7 +28,12 @@ export function Hero({ settings }: { settings: PublicSettings }) {
         <span className="float-slower absolute right-[18%] top-10 h-32 w-32 rounded-full bg-white/10 blur-xl" />
         <span className="float-slow absolute bottom-8 right-[42%] h-24 w-24 rounded-full bg-brand-green/20 blur-2xl" />
       </div>
-      <div className="container-site relative grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
+      <div
+        className={cn(
+          "container-site relative grid items-center gap-10 py-14 lg:gap-14 lg:py-20",
+          hasSchoolPhotos && "lg:grid-cols-[1.05fr_1fr]",
+        )}
+      >
         <div>
           <div className="hero-enter mb-5 flex flex-wrap items-center gap-3" style={enterDelay(40)}>
             <span className="hero-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-brand-soft">

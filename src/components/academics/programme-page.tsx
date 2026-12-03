@@ -5,6 +5,8 @@ import { PageHero } from "@/components/shared/page-hero";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { CurriculumPlaceholder } from "@/components/academics/curriculum-placeholder";
 import { Button } from "@/components/ui/button";
+import { hasSchoolPhotos } from "@/lib/content/photos";
+import { cn } from "@/lib/utils";
 import type { AcademicProgrammeView } from "@/features/content/curriculum-queries";
 
 interface ProgrammePageProps {
@@ -33,7 +35,12 @@ export function ProgrammePage({ programme, related }: ProgrammePageProps) {
       </section>
 
       <section className="section-padding bg-white">
-        <div className="container-site grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <div
+          className={cn(
+            "container-site grid gap-10",
+            hasSchoolPhotos && "lg:grid-cols-[1.05fr_0.95fr] lg:gap-16",
+          )}
+        >
           <div>
             <h2 className="heading-display text-2xl sm:text-3xl">Programme overview</h2>
             <p className="mt-4 leading-relaxed text-slate-600">{programme.description}</p>

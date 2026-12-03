@@ -46,21 +46,8 @@ export const school = {
   privacyNoticeStatus: "Draft for school review before launch",
 } as const;
 
-export const publicNav = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/academics", label: "Academics" },
-  { href: "/facilities", label: "Facilities" },
-  { href: "/school-life", label: "School Life" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/news", label: "News" },
-  { href: "/contact", label: "Contact" },
-] as const;
-
 export const footerNav = [
   { href: "/admissions", label: "Admissions" },
   { href: "/school-meals", label: "Learner Wellbeing" },
   { href: "/privacy", label: "Privacy Notice" },
 ] as const;
-
-export type PublicNavItem = (typeof publicNav)[number];

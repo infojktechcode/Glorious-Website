@@ -38,7 +38,13 @@ test("homepage shows the admissions strip and key sections", async ({ page }) =>
   );
   await expect(page.getByText("Computer & German Lessons").first()).toBeVisible();
   await expect(page.getByText("Balanced Diet").first()).toBeVisible();
-  await expect(page.getByText("School photograph to be added").first()).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Welcome to Glorious Group of Schools" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Ready to enquire about admission?" }),
+  ).toBeVisible();
+  await expect(page.getByText("School photograph to be added")).toHaveCount(0);
 });
 
 test("academics presents the CBC statement, progression and KICD references", async ({ page }) => {
@@ -72,19 +78,12 @@ test("programme pages explain enrichment status", async ({ page }) => {
   await expect(page.getByText(/KICD publishes German designs for Grades 4–9 only/i)).toBeVisible();
 });
 
-test("gallery shows all five labelled placeholder categories", async ({ page }) => {
+test("gallery shows a coming-soon message without placeholders", async ({ page }) => {
   await page.goto("/gallery");
-  const headings = [
-    "School Buildings & Compound",
-    "Learners in School Uniforms",
-    "Classrooms & Computer Laboratory",
-    "Teachers & Learner Interaction",
-    "Sports, Events & Extracurricular Activities",
-  ];
-  for (const heading of headings) {
-    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
-  }
-  await expect(page.getByText("School photograph to be added").first()).toBeVisible();
+  await expect(
+    page.getByText("Photos from school life are coming soon.").first(),
+  ).toBeVisible();
+  await expect(page.getByText("School photograph to be added")).toHaveCount(0);
 });
 
 test("admissions form blocks invalid submissions with inline errors", async ({ page }) => {
@@ -112,6 +111,49 @@ test("mobile menu opens, navigates and closes", async ({ page }) => {
   await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Facilities" }).click();
   await expect(page).toHaveURL(/\/facilities$/);
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toHaveCount(0);
+});
+
+test("academics dropdown links to the overview and supports the keyboard", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile", "Desktop navigation is hidden on mobile");
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  await expect(nav.getByRole("link", { name: "Academics", exact: true })).toHaveAttribute(
+    "href",
+    "/academics",
+  );
+  await expect(nav.getByRole("link", { name: "Admissions", exact: true })).toHaveAttribute(
+    "href",
+    "/admissions",
+  );
+
+  const toggle = nav.getByRole("button", { name: /academics menu/i });
+  await expect(toggle).toHaveAttribute("aria-haspopup", "menu");
+  await toggle.focus();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+
+  const menu = nav.getByRole("menu", { name: "Academics" });
+  await expect(menu.getByRole("separator")).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await expect(menu.getByRole("menuitem", { name: "Playgroup" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(menu.getByRole("menuitem", { name: "Pre-Primary (PP1 & PP2)" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+});
+
+test("mobile academics submenu opens on tap", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open navigation menu" }).click();
+  const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
+  const toggle = mobileNav.getByRole("button", { name: /academics menu/i });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(
+    mobileNav.getByRole("menuitem", { name: "Computer lessons" }),
+  ).toBeVisible();
 });
 
 test("unknown routes show a helpful 404", async ({ page }) => {
