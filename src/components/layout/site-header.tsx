@@ -40,9 +40,25 @@ function AcademicsMenu({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const skipFocusOpen = useRef(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuId = useId();
 
+  function clearCloseTimer() {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }
+
+  function scheduleClose() {
+    clearCloseTimer();
+    closeTimer.current = setTimeout(() => setOpen(false), 150);
+  }
+
+  useEffect(() => clearCloseTimer, []);
+
   function closeMenu(returnFocus = false) {
+    clearCloseTimer();
     setOpen(false);
     if (returnFocus) {
       skipFocusOpen.current = true;
@@ -102,12 +118,15 @@ function AcademicsMenu({
       ref={containerRef}
       className="relative"
       onMouseEnter={() => {
-        if (!mobile) setOpen(true);
+        if (!mobile) {
+          clearCloseTimer();
+          setOpen(true);
+        }
       }}
       onMouseLeave={() => {
         if (mobile) return;
         if (containerRef.current?.contains(document.activeElement)) return;
-        setOpen(false);
+        scheduleClose();
       }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
@@ -158,15 +177,23 @@ function AcademicsMenu({
           role="menu"
           aria-label="Academics"
           className={cn(
-            "z-50",
+            "z-50 rounded-xl border border-brand-line bg-white p-2 shadow-lg",
             mobile
-              ? "ml-3 mt-1 grid gap-0.5 border-l-2 border-brand-line py-1 pl-3"
-              : "absolute left-0 top-full mt-1 w-64 rounded-xl border border-brand-line bg-white p-2 shadow-xl",
+              ? "ml-3 mt-2 grid gap-0.5"
+              : "absolute left-0 top-full mt-2 w-max min-w-[260px]",
           )}
         >
+          {!mobile ? (
+            <span aria-hidden="true" className="absolute -top-2 left-0 right-0 h-2" />
+          ) : null}
           {academicsMenu.map((item, index) =>
             isNavDivider(item) ? (
-              <div key="divider" role="separator" className="my-1 h-px bg-brand-line" />
+              <div key="divider" className="pt-1">
+                <div role="separator" className="h-px bg-brand-line" />
+                <p className="px-3.5 pb-1 pt-2 text-[0.65rem] font-semibold uppercase tracking-wider text-slate-500">
+                  Enrichment lessons
+                </p>
+              </div>
             ) : (
               <Link
                 key={item.href}
@@ -184,7 +211,7 @@ function AcademicsMenu({
                   onItemKeyDown(event, position);
                 }}
                 aria-current={pathname === item.href ? "page" : undefined}
-                className="block rounded-md px-3 py-2 text-sm font-semibold text-brand-ink hover:bg-brand-soft hover:text-brand-navy focus-visible:outline-brand-gold aria-[current=page]:bg-brand-soft"
+                className="block w-full whitespace-nowrap rounded-lg px-3.5 py-2.5 text-[0.82rem] font-semibold text-brand-deep hover:bg-brand-soft hover:text-brand-navy focus-visible:bg-brand-soft focus-visible:text-brand-navy focus-visible:outline-brand-gold aria-[current=page]:bg-brand-soft"
               >
                 {item.label}
               </Link>
